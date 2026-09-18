@@ -1,0 +1,58 @@
+# ホワイトリスト方式：全除外してから必要なものだけ許可
+*
+.*
+
+# ルートファイル
+!AGENTS.md
+!README.md
+!config.sample.toml
+!hooks.json
+!skills-reference.md
+!.gitignore
+
+# ディレクトリ（中身ごと許可）
+!rules/
+!rules/**/
+!rules/**
+rules/private/
+rules/private/**
+!skills/
+!skills/**/
+!skills/**
+# skills/.system/ は Codex 内蔵スキル（OpenAI 提供）。追跡しない
+skills/.system/
+skills/.system/**
+!templates/
+!templates/**/
+!templates/**
+!scripts/
+!scripts/**/
+!scripts/**
+!hooks/
+!hooks/**/
+!hooks/**
+
+# context/ はユーザー個人のコンテキスト用。意図的に追跡しない。
+
+# 実行時データ
+pids
+*.pid
+*.seed
+*.pid.lock
+sessions/
+cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*~
+#*#
+.#*
+[._]*.s[a-w][a-z]
+[._]s[a-w][a-z]
+
+# Python
+__pycache__/
+*.pyc
+
+_oldies/

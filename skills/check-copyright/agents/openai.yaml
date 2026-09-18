@@ -1,0 +1,4 @@
+interface:
+  display_name: "著作権・類似表現チェック"
+  short_description: "著作物に関するチェックを行う。A)自分の原稿が他者の著作物に似すぎていないか、B)引用・参照の扱いが適切か。"
+  default_prompt: "類似表現と引用・参照の扱いをチェックする。"

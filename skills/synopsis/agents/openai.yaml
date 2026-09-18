@@ -1,0 +1,4 @@
+interface:
+  display_name: "あらすじ生成"
+  short_description: "原稿またはplot.mdからあらすじを生成する。用途に応じて長さを変える。"
+  default_prompt: "原稿またはプロットから用途に合ったあらすじを作る。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "文章の文体チェック"
+  short_description: "原稿がDNAの文体ルールに沿っているかを確認する。誤字チェック（/check-text）とは別物。文体の質的な確認。"
+  default_prompt: "作風DNAとの乖離をチェックする。"

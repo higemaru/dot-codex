@@ -1,0 +1,4 @@
+interface:
+  display_name: "原稿の初稿生成"
+  short_description: "指定されたシーン・節の初稿を生成する。設定とプロットを読んだうえで書く。"
+  default_prompt: "設定と構成を確認して、指定された初稿を書き切る。"

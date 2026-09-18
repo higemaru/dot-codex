@@ -1,0 +1,4 @@
+interface:
+  display_name: "文章の誤字・用語チェック"
+  short_description: "誤字・脱字・用語統一をチェックする。文体の質的確認は /check-style、著作物確認は /check-copyrig…"
+  default_prompt: "誤字・脱字・用語統一をチェックする。"

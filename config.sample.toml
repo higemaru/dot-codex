@@ -1,0 +1,14 @@
+# Codex-specific configuration.
+#
+# Shared writing behavior belongs in AGENTS.md and rules/.
+# Keep this file intentionally small; add Codex-specific settings as they
+# become necessary through actual use.
+#
+# 使い方: このファイルを config.toml にコピーして使う。
+#   cp ~/.codex/config.sample.toml ~/.codex/config.toml
+# Codex は起動やフック承認のたびに config.toml へ [projects.*] の
+# trust_level や [hooks.state] の trusted_hash を書き足す。
+# いずれもこのマシン固有なので、サンプルには含めない。
+
+[features]
+hooks = true

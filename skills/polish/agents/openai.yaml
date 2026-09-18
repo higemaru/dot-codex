@@ -1,0 +1,4 @@
+interface:
+  display_name: "原稿の推敲"
+  short_description: "初稿を推敲する。修正案を [元の文] → [修正案] 形式で提示する。置き換えはあなたが判断する。"
+  default_prompt: "DNAと原稿を照合し、推敲候補を提示する。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "執筆アイデア出し"
+  short_description: "アイデアを出す。プロット・シーン・キャラクター・テーマなど、書き始める前の発散フェーズで使う。"
+  default_prompt: "執筆前のアイデアを5案に発散する。"

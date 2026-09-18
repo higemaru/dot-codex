@@ -1,0 +1,4 @@
+interface:
+  display_name: "執筆セッションの引き継ぎ作成"
+  short_description: "セッション終了前の引き継ぎを作成する。作業まとめ・残タスク整理・次回へのメモを出力する。終了自体は Ctrl+D で行う。"
+  default_prompt: "今回の作業を整理して次回への引き継ぎを作成する。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "技術書の章立て作成"
+  short_description: "技術書の章立てを対話的に作る。伝えたいことを聞いて structure.md に整理する。"
+  default_prompt: "技術書の章立てを対話しながら整理する。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "小説プロジェクト初期化"
+  short_description: "小説プロジェクトを初期化する。テンプレートをコピーして作品タイトルと構成方針を設定する。"
+  default_prompt: "小説プロジェクトを初期化して、次に書く準備を整える。"
