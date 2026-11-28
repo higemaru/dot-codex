@@ -20,7 +20,8 @@ TYPES = {"sources": "source", "concepts": "concept", "entities": "entity"}
 STATUSES = {"draft", "reviewed"}
 REQUIRED = ["title", "type", "date", "lastmod", "tags", "description", "sources", "status"]
 LOG_KINDS = {"ingest", "query", "lint", "lint-all", "schema", "init"}
-CJK = r"぀-ヿ一-鿿"
+CJK = r"\u3040-\u30ff\u4e00-\u9fff"  # ひらがな・カタカナ、漢字
+TEXT_EXTS = {".md", ".markdown", ".txt"}
 
 
 def nfc(s):
@@ -28,10 +29,15 @@ def nfc(s):
 
 
 problems = []
+notices = []  # 問題ではないが、機械では確かめられなかったもの（終了コードに影響しない）
 
 
 def report(kind, where, detail=""):
     problems.append(f"{kind}: {where}" + (f" — {detail}" if detail else ""))
+
+
+def notice(kind, where, detail=""):
+    notices.append(f"{kind}: {where}" + (f" — {detail}" if detail else ""))
 
 
 def read(path):
@@ -47,11 +53,12 @@ def split_frontmatter(text):
 
 
 def strip_notation(s):
-    """引用の照合用。強調の記号とリンクの記法を除き、NFC に揃える。"""
+    """引用の照合用。全角と半角を揃え（NFKC）、強調の記号とリンクの記法、空白と改行を除く。"""
+    s = unicodedata.normalize("NFKC", s)
     s = s.replace("\\_", "").replace("\\*", "")
     s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
     s = s.replace("*", "").replace("_", "")
-    return nfc(s)
+    return re.sub(r"\s+", "", s)
 
 
 # ---- 読み込み ----
@@ -144,7 +151,7 @@ for path, text in pages.items():
         if line.startswith("```"):
             in_code = not in_code
             continue
-        if in_code or line.startswith(">"):
+        if in_code or line.lstrip().startswith(">"):
             continue
         l2 = re.sub(r"`[^`]*`", "", line)
         l2 = re.sub(r"\[[^\]]*\]\([^)]*raw[^)]*\)", "", l2)
@@ -152,18 +159,24 @@ for path, text in pages.items():
         if re.search(rf"[{CJK}][0-9]|[0-9][{CJK}]", l2):
             report("全角と半角数字の間にスペースがない", path, line.strip()[:70])
 
-    # 引用の照合
-    quotes = [l for l in body.splitlines() if l.startswith(">")]
+    # 引用の照合（markdown の出典と照合する。PDF など、テキストでない出典は照合できないので、注意に出す）
+    quotes = [l for l in body.splitlines() if l.lstrip().startswith(">")]
+    cited = [r for r in raws if any(nfc(s.split("/", 1)[-1]) == r for s in src)]
+    text_cited = [r for r in cited if os.path.splitext(r)[1].lower() in TEXT_EXTS]
+    has_non_text = len(text_cited) != len(cited)
     if quotes:
         corpus = "\n".join(
             strip_notation(open(os.path.join(raw_dir, r), encoding="utf-8").read())
-            for r in raws
-            if any(nfc(s.split("/", 1)[-1]) == r for s in src)
+            for r in text_cited
         )
         for q in quotes:
-            qt = strip_notation(re.sub(r"^>\s?", "", q))
-            if qt.strip() and qt not in corpus:
-                report("引用が出典の raw にない", path, qt[:70])
+            qt = strip_notation(re.sub(r"^\s*>\s?", "", q))
+            if not qt or qt in corpus:
+                continue
+            if has_non_text:
+                notice("PDF などの出典があるため、スクリプトでは照合できない引用", path, qt[:70])
+            else:
+                report("引用が出典の raw にない（候補。読んで判断する）", path, qt[:70])
 
     # メールアドレス
     for em in re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]+", body):
@@ -186,7 +199,11 @@ for h in re.findall(r"^## \[(.*)$", read("log.md"), re.M):
     if not m or m.group(2) not in LOG_KINDS:
         report("log.md の見出しの形", h[:60])
 
-print(f"ページ {len(pages)}、raw {len(raws)}、問題 {len(problems)} 件")
+print(f"ページ {len(pages)}、raw {len(raws)}、問題 {len(problems)} 件、注意 {len(notices)} 件")
 for p in problems:
     print("-", p)
+if notices:
+    print("注意（読んで判断する）:")
+    for n in notices:
+        print("-", n)
 sys.exit(1 if problems else 0)
