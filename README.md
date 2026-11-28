@@ -48,6 +48,7 @@ cp ~/.codex/config.sample.toml ~/.codex/config.toml
     writing-workflow.md     執筆ワークフロー
     novel-dna.md            小説の作風DNA
     technical-dna.md        技術書の作風DNA
+    llm-wiki-workflow.md    LLM Wiki の運用ルール
     private/                非公開の個人用ファイル（Git管理外）
   context/
     persona.md              ユーザー個人のコンテキスト（Git管理外）
@@ -59,6 +60,7 @@ cp ~/.codex/config.sample.toml ~/.codex/config.toml
   skills/
     novel-init/             小説プロジェクト初期化
     tech-init/              技術書プロジェクト初期化
+    llm-wiki-init/          LLM Wiki プロジェクト初期化
     brainstorm/             アイデア出し
     outline/                章立て作成
     draft/                  初稿生成
@@ -71,6 +73,7 @@ cp ~/.codex/config.sample.toml ~/.codex/config.toml
   templates/
     novel/                  小説プロジェクト雛形
     technical/              技術書プロジェクト雛形
+    llm-wiki/               LLM Wiki プロジェクト雛形
 ```
 
 Codex は `~/.codex/AGENTS.md` をグローバル指示として読み込みます。プロジェクト側の `AGENTS.md` と組み合わせて使えます。
@@ -95,6 +98,15 @@ codex
 
 Codex に `$tech-init` を依頼します。
 
+### LLM Wiki
+
+```bash
+mkdir project-name && cd project-name
+codex
+```
+
+Codex に `$llm-wiki-init` を依頼します。
+
 ## スキル
 
 スキル名は Claude Code の `/draft` のような slash command から、Codex の `$draft` 形式へ寄せています。
@@ -102,6 +114,7 @@ Codex に `$tech-init` を依頼します。
 ```text
 $novel-init
 $tech-init
+$llm-wiki-init
 $brainstorm
 $outline
 $draft

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Wiki プロジェクト初期化"
+  short_description: "LLM Wiki プロジェクトを初期化する。テンプレートをコピーしてプロジェクト名・目的・ingest の既定モードを設定する。"
+  default_prompt: "LLM Wiki プロジェクトを初期化して、構成を作り始める。"
