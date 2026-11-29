@@ -14,7 +14,7 @@
    - 技術書: structure.md / 既存の chapters/
 2. **Plan**: 方向を決める
    - 小説: $brainstorm でアイデアを出し、plot.md を更新する
-   - 技術書: $outline で章立てを整理する
+   - 技術書: $outline で章立てと章ごとの主軸ラベルを整理する
 3. **Write**: $draft で初稿を書く
 4. **Review**: $polish と $check-style で仕上げる
 

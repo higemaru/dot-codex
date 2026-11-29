@@ -1,10 +1,10 @@
 ---
 name: check-text
-description: 誤字・脱字・用語統一をチェックする。文体の質的確認は $check-style、著作物確認は $check-copyright を使う。
+description: 誤字・脱字・用語統一をチェックする。技術書ではコード・設定例の整合も見る。文体の質的確認は $check-style、著作物確認は $check-copyright を使う。
 ---
 
 ## 他のチェックスキルとの使い分け
-- $check-text      → 誤字・脱字・用語統一（機械的チェック）
+- $check-text      → 誤字・脱字・用語統一、技術書ではコード・設定例の整合（機械的チェック）
 - $check-style     → DNAとの乖離（文体・トーン・構造の質的チェック）
 - $check-copyright → 著作物に関する確認（類似・引用）
 
